@@ -116,6 +116,27 @@ Search results are newest first and include a message URL. If the response gives
 
 ### MCP server
 
+With Symposium already initialized for your agent, enable zulook in your project:
+
+```sh
+symposium use zulook
+```
+
+This registers an MCP server that runs `symposium zulook mcp`. Symposium's
+subcommand installation resolves the latest stable `zulook` release on crates.io
+(no version is pinned), installs it into Symposium's cache when needed, and runs
+`zulook mcp`. No separate zulook installation is required. The `symposium` command
+must be on your agent's `PATH`, and Zulip credentials must be configured as
+described in [Setup](#setup). The first launch may take longer while the binary
+is installed.
+
+The subcommand is also available directly, for example `symposium zulook sites`.
+The MCP entry uses this subcommand because Symposium's
+[MCP registrations](https://symposium.dev/reference/plugin-definition.html#mcp_servers)
+do not install binaries themselves.
+
+To run an already installed zulook binary directly:
+
 ```
 zulook mcp
 ```

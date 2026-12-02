@@ -9,8 +9,22 @@ homepage = "https://github.com/nikomatsakis/zulook"
 keywords = ["agent-mod", "zulip", "mcp", "acp"]
 categories = ["command-line-utilities"]
 
-[package.metadata.symposium]
-args = ["acp"]
+[[package.metadata.symposium.installations]]
+name = "zulook-cli"
+source = "cargo"
+crate = "zulook"
+executable = "zulook"
+# Omit version so Symposium resolves the latest stable release on crates.io.
+
+[package.metadata.symposium.subcommand.zulook]
+description = "Read and search Zulip conversations"
+command = "zulook-cli"
+
+[[package.metadata.symposium.mcp_servers]]
+name = "zulook"
+command = "symposium"
+args = ["zulook", "mcp"]
+env = []
 
 [dependencies]
 reqwest = { version = "0.12", features = ["json"] }
